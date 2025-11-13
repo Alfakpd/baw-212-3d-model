@@ -25,30 +25,30 @@
 
   const textures = {
     black: {
-      color: 'https://raw.githubusercontent.com/laga-vladislav/car-3d-model/refs/heads/main/new_models/black_car/Textures/base_color_black.png',
-      roughnessMetalness: 'https://raw.githubusercontent.com/laga-vladislav/car-3d-model/refs/heads/main/new_models/black_car/Textures/Metallic_1-roughness.png'
+      color: 'https://raw.githubusercontent.com/Alfakpd/baw-212-3d-model/refs/heads/main/black_car/Textures/base_color_black.png',
+      roughnessMetalness: 'https://raw.githubusercontent.com/Alfakpd/baw-212-3d-model/refs/heads/main/black_car/Textures/Metallic_1-roughness.png'
     },
     'light-green': {
-      color: 'https://raw.githubusercontent.com/laga-vladislav/car-3d-model/refs/heads/main/new_models/green_car/Textures/base_color_green.png',
-      roughnessMetalness: 'https://raw.githubusercontent.com/laga-vladislav/car-3d-model/refs/heads/main/new_models/green_car/Textures/Metallic_08-roughness.png'
+      color: 'https://raw.githubusercontent.com/Alfakpd/baw-212-3d-model/refs/heads/main/green_car/Textures/base_color_green.png',
+      roughnessMetalness: 'https://raw.githubusercontent.com/Alfakpd/baw-212-3d-model/refs/heads/main/green_car/Textures/Metallic_08-roughness.png'
     },
     white: {
-      color: 'https://raw.githubusercontent.com/laga-vladislav/car-3d-model/refs/heads/main/new_models/white_car/Textures/base_color_white.png',
-      roughnessMetalness: 'https://raw.githubusercontent.com/laga-vladislav/car-3d-model/refs/heads/main/new_models/white_car/Textures/Metallic_05-roughness.png'
+      color: 'https://raw.githubusercontent.com/Alfakpd/baw-212-3d-model/refs/heads/main/white_car/Textures/base_color_white.png',
+      roughnessMetalness: 'https://raw.githubusercontent.com/Alfakpd/baw-212-3d-model/refs/heads/main/white_car/Textures/Metallic_05-roughness.png'
     },
     grey: {
-      color: 'https://raw.githubusercontent.com/laga-vladislav/car-3d-model/refs/heads/main/new_models/grey_car/Textures/base_color_grey.png',
-      roughnessMetalness: 'https://raw.githubusercontent.com/laga-vladislav/car-3d-model/refs/heads/main/new_models/grey_car/Textures/Metallic_06-roughness.png'
+      color: 'https://raw.githubusercontent.com/Alfakpd/baw-212-3d-model/refs/heads/main/grey_car/Textures/base_color_grey.png',
+      roughnessMetalness: 'https://raw.githubusercontent.com/Alfakpd/baw-212-3d-model/refs/heads/main/grey_car/Textures/Metallic_06-roughness.png'
     },
     'dark-green': {
-      color: 'https://raw.githubusercontent.com/laga-vladislav/car-3d-model/refs/heads/main/new_models/dark_green_car/Textures/base_color_dark_green.png',
-      roughnessMetalness: 'https://raw.githubusercontent.com/laga-vladislav/car-3d-model/refs/heads/main/new_models/dark_green_car/Textures/base_color_dark_green.png'
+      color: 'https://raw.githubusercontent.com/Alfakpd/baw-212-3d-model/refs/heads/main/dark_green_car/Textures/base_color_dark_green.png',
+      roughnessMetalness: 'https://raw.githubusercontent.com/Alfakpd/baw-212-3d-model/refs/heads/main/dark_green_car/Textures/base_color_dark_green.png'
     },
     'light-blue': {
-      color: 'https://raw.githubusercontent.com/laga-vladislav/car-3d-model/refs/heads/main/new_models/blue_car/Textures/base color.png',
-      roughnessMetalness: 'https://raw.githubusercontent.com/laga-vladislav/car-3d-model/refs/heads/main/new_models/blue_car/Textures/Metallic_0-roughness_png.png',
+      color: 'https://raw.githubusercontent.com/Alfakpd/baw-212-3d-model/refs/heads/main/blue_car/Textures/base color.png',
+      roughnessMetalness: 'https://raw.githubusercontent.com/Alfakpd/baw-212-3d-model/refs/heads/main/blue_car/Textures/Metallic_0-roughness_png.png',
       secondColorMeshName: 'blue001',
-      secondColor: 'https://raw.githubusercontent.com/laga-vladislav/car-3d-model/refs/heads/main/new_models/blue_car/Textures/base color roof.png'
+      secondColor: 'https://raw.githubusercontent.com/Alfakpd/baw-212-3d-model/refs/heads/main/blue_car/Textures/base color roof.png'
     }
   };
 
@@ -143,7 +143,7 @@
     loader.setDRACOLoader(dracoLoader); 
 
     loader.load(
-      'https://raw.githubusercontent.com/laga-vladislav/car-3d-model/refs/heads/main/new_models/blue_car/blue_car.gltf',
+      'https://raw.githubusercontent.com/Alfakpd/baw-212-3d-model/refs/heads/main/blue_car/blue_car.gltf',
       (gltf ) => {
         carMesh = gltf.scene;
 
@@ -155,7 +155,6 @@
         buttons.forEach(b => b.disabled = false);
         
         renderOnce();
-        console.log('Модель загружена успешно');
         changeCarColor('black');
       },
       undefined,
@@ -169,7 +168,6 @@
   }
 
   function changeCarColor(colorKey) {
-    console.log('Changing car color to:', colorKey, carMesh, textureCache[colorKey]);
     if (!carMesh || !textureCache[colorKey]) return;
 
     const { colorMap, roughnessMetalnessMap } = textureCache[colorKey];
@@ -211,7 +209,6 @@
   function onWindowResize() {
     const w = container.clientWidth;
     const h = container.clientHeight;
-    console.log(w, h)
     camera.aspect = w / h;
 
     camera.updateProjectionMatrix();
